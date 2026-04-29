@@ -1,0 +1,35 @@
+{% extends "layout.html" %}
+
+{% block title %}Messages - EduShare{% endblock %}
+
+{% block content %}
+<div class="messages-container">
+    <div class="card">
+        <div class="card-header">
+            <h2>Mes Conversations</h2>
+        </div>
+        <div class="contacts-list">
+            {% if contacts %}
+            {% for contact in contacts %}
+            <a href="{{ url_for('conversation', user_id=contact.id) }}" class="contact-item">
+                <div class="contact-avatar">
+                    <img src="{{ url_for('static', filename='uploads/' + contact.profile_pic) }}"
+                        alt="{{ contact.username }}"
+                        onerror="this.src='https://ui-avatars.com/api/?name={{ contact.username }}&background=random'">
+                </div>
+                <div class="contact-info">
+                    <h3>{{ contact.username }}</h3>
+                    <p>Cliquer pour voir la conversation</p>
+                </div>
+            </a>
+            {% endfor %}
+            {% else %}
+            <div class="empty-state">
+                <p>Vous n'avez pas encore de conversations.</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+{% endblock %}
